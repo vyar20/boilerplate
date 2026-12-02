@@ -1,0 +1,24 @@
+{
+    "name": "@repo/react",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "lint": "eslint .",
+        "test": "bun test",
+        "typecheck": "tsc --noEmit"
+    },
+    "exports": {
+        "./hooks/*": "./src/hooks/*.ts",
+        "./components/*": "./src/components/*.tsx",
+        "./context/*": "./src/context/*.ts"
+    },
+    "dependencies": {
+        "@repo/api": "workspace:*",
+        "@repo/utils": "workspace:*",
+        "@tanstack/react-query": "^5.108.4"
+    },
+    "devDependencies": {
+        "@repo/config": "workspace:*"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "name": "@repo/env",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "lint": "eslint .",
+        "test": "bun test",
+        "typecheck": "tsc --noEmit"
+    },
+    "exports": {
+        ".": "./src/env.ts"
+    },
+    "dependencies": {
+        "@repo/utils": "workspace:*",
+        "@repo/validation": "workspace:*"
+    },
+    "devDependencies": {
+        "@repo/config": "workspace:*"
+    }
+}

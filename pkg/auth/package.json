@@ -1,0 +1,22 @@
+{
+    "name": "@repo/auth",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "lint": "eslint .",
+        "test": "bun test",
+        "typecheck": "tsc --noEmit"
+    },
+    "exports": {
+        "./*": "./src/*.ts"
+    },
+    "dependencies": {
+        "@better-auth/prisma-adapter": "^1.7.28",
+        "@repo/db": "workspace:*",
+        "@repo/env": "workspace:*"
+    },
+    "devDependencies": {
+        "@repo/config": "workspace:*"
+    }
+}
