@@ -115,6 +115,7 @@
       "dependencies": {
         "@prisma/adapter-pg": "^7.10.1",
         "@prisma/client": "^7",
+        "@repo/auth": "workspace:*",
         "@repo/env": "workspace:*",
       },
       "devDependencies": {

@@ -16,9 +16,14 @@ import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
 
 export const SignIn = () => {
-  const { control, getValues, setValue } = useForm<SignInValidation>({
-    resolver: zodResolver(signInValidation)
-  })
+  const { control, getValues, setValue, handleSubmit } =
+    useForm<SignInValidation>({
+      resolver: zodResolver(signInValidation)
+    })
+
+  const onSubmitHandler = (inputs: SignInValidation) => {
+    console.log(inputs)
+  }
 
   return (
     <>
@@ -26,7 +31,10 @@ export const SignIn = () => {
       <div className='grid h-full h-screen grid-cols-2'>
         <SignInSectionVideo />
         <div className='flex flex-1 items-center justify-center'>
-          <div className='w-full max-w-md space-y-4'>
+          <form
+            onSubmit={handleSubmit(onSubmitHandler)}
+            className='w-full max-w-md space-y-4'
+          >
             <div>
               <h1 className='text-4xl font-semibold'>Hi Welcome Back</h1>
               <h5 className='text-muted-foreground'>
@@ -58,7 +66,9 @@ export const SignIn = () => {
               Remember Me
             </Label>
 
-            <Button full>Sign In</Button>
+            <Button type='submit' full>
+              Sign In
+            </Button>
 
             <Link to='/auth/sign-up'>
               <Button full variant='link'>
@@ -73,7 +83,7 @@ export const SignIn = () => {
             </div>
 
             <SocialProvider />
-          </div>
+          </form>
         </div>
       </div>
     </>

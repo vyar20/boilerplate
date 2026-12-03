@@ -37,7 +37,7 @@ export const Form = <T extends FieldValues>({
         {label}
       </FieldLabel>
       <div className='gap-2'>
-        <Input id={inputId} {...props} />
+        <Input id={inputId} aria-invalid={!!errorMessage} {...props} />
         {errorMessage && <FieldError>{errorMessage}</FieldError>}
       </div>
     </Field>

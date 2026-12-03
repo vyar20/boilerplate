@@ -7,6 +7,7 @@
         "db:gen": "bun --filter \"*\" db:gen",
         "db:push": "bun --filter \"*\" db:push",
         "db:migrate": "bun --filter \"*\" db:migrate",
+        "db:seed": "bun --filter \"*\" db:seed",
         "lint": "bun --filter \"*\" lint",
         "test": "bun --filter \"*\" test",
         "typecheck": "bun --filter \"*\" typecheck",
