@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v -E 'bun.lock|/dist/|\\\\.svg$|\\\\.png$')",
+      "Bash(git check-ignore *)"
+    ]
+  }
+}

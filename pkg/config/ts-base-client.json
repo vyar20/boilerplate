@@ -1,0 +1,12 @@
+{
+    "$schema": "https://www.schemastore.org/tsconfig",
+    "extends": "./ts-base.json",
+    "compilerOptions": {
+        "jsx": "preserve",
+        "lib": [
+            "ES2025",
+            "DOM",
+            "DOM.Iterable"
+        ],
+    }
+}

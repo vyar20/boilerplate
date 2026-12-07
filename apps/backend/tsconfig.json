@@ -1,0 +1,9 @@
+{
+  "extends": "@repo/config/ts-base",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}

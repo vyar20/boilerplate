@@ -1,0 +1,22 @@
+{
+    "name": "backend",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "NODE_ENV=development bun --env-file=../../.env --hot src/app.ts",
+        "start": "NODE_ENV=production bun run --env-file=../../.env src/app.ts",
+        "lint": "eslint .",
+        "test": "bun test",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@hono/bun": "^1.0.1",
+        "@hono/node-server": "^2.1.11",
+        "@repo/auth": "workspace:*",
+        "@repo/utils": "workspace:*"
+    },
+    "devDependencies": {
+        "@repo/config": "workspace:*"
+    }
+}
