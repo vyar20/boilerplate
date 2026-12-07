@@ -1,6 +1,6 @@
 import { isBrowser } from '@repo/utils/utils'
 import { useEffect, useState, type FC, type ReactNode } from 'react'
-import { ThemeContext, themeContext } from '../context/theme-context'
+import { themeContext, type ThemeContext } from '../context/theme-context'
 
 type ThemeProviderProps = {
   children?: ReactNode

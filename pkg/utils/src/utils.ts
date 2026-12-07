@@ -1,8 +1,7 @@
 export const p = <T>(p: Promise<T>): Promise<[null, T] | [Error]> =>
   p.then((data) => [null, data] as [null, T]).catch((err) => [err])
 
-export const isBrowser =
-  typeof window !== 'undefined' || typeof document !== 'undefined'
+export const isBrowser = 'window' in globalThis || 'document' in globalThis
 
 const sensitiveKey = [
   'password',
