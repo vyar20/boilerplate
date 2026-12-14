@@ -1,5 +1,5 @@
 {
-    "name": "@repo/utils",
+    "name": "@repo/env",
     "version": "1.0.0",
     "private": true,
     "type": "module",
@@ -9,9 +9,11 @@
         "typecheck": "tsc --noEmit"
     },
     "exports": {
-        "./*": "./src/*.ts"
+        ".": "./src/env.ts"
     },
-    "dependencies": {},
+    "dependencies": {
+        "@repo/validation": "workspace:*"
+    },
     "devDependencies": {
         "@repo/config": "workspace:*"
     }
