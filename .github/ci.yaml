@@ -16,13 +16,13 @@ jobs:
         uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
-        uses: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Linting
-        uses: bun run lint
+        run: bun run lint
 
       - name: UAT
-        uses: bun run test
+        run: bun run test
 
       - name: Typecheck
-        uses: bun run typecheck
+        run: bun run typecheck
