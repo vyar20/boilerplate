@@ -1,0 +1,27 @@
+{
+    "name": "boilerplate",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "bun --filter \"*\" dev",
+        "start": "bun --filter \"*\" start",
+        "build": "bun --filter \"*\" build",
+        "test": "bun --filter \"*\" test",
+        "lint": "bun --filter \"*\" lint",
+        "typecheck": "bun --filter \"*\" typecheck"
+    },
+    "packageManager": "bun@1.4.5",
+    "workspaces": [
+        "apps/*",
+        "pkg/*"
+    ],
+    "dependencies": {},
+    "devDependencies": {
+        "@types/bun": "^1.4.5",
+        "@types/node": "^26.6.12",
+        "eslint": "^10.17.0",
+        "jiti": "^2.7.0",
+        "prettier": "^3.10.2"
+    }
+}
