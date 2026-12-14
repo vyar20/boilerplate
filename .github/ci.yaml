@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pulling Codebase
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        uses: bun install --frozen-lockfile
+
+      - name: Linting
+        uses: bun run lint
+
+      - name: UAT
+        uses: bun run test
+
+      - name: Typecheck
+        uses: bun run typecheck
