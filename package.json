@@ -2,7 +2,10 @@
     "name": "boilerplate",
     "version": "1.0.0",
     "private": true,
-    "scripts": {},
+    "scripts": {
+        "dev": "bun --filter \"*\" dev",
+        "start": "bun --filter \"*\" start"
+    },
     "workspaces": [
         "apps/*",
         "pkg/*"

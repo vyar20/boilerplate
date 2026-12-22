@@ -2,7 +2,7 @@ import js from '@eslint/js'
 import { type Linter } from 'eslint'
 import ts from 'typescript-eslint'
 
-export default [
+export const config: Linter.Config[] = [
   js.configs.recommended,
   ...ts.configs.recommended,
   {
@@ -14,4 +14,4 @@ export default [
     },
     rules: {}
   }
-] as Linter.Config[]
+]
