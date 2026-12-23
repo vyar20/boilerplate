@@ -1,6 +1,8 @@
 import { prismaAdapter } from '@better-auth/prisma-adapter'
 import { db } from '@repo/db'
 import { env } from '@repo/env'
+import { p } from '@repo/utils/client-utils'
+import { logger, sendEmail } from '@repo/utils/server-utils'
 import { signUpValidation } from '@repo/validations/sign-up-validation'
 import { betterAuth } from 'better-auth'
 import { APIError, createAuthMiddleware } from 'better-auth/api'
@@ -21,8 +23,34 @@ export const auth = betterAuth({
       }
     })
   },
+  emailVerification: {
+    sendVerificationEmail: async ({ url, user }) => {
+      if (env.NODE_ENV !== 'production') return console.log(url)
+
+      const [error] = await p(
+        sendEmail({
+          to: user.email,
+          text: `Hi ${user.name}, Open this link to activate your account ${url}`
+        })
+      )
+
+      if (error)
+        return logger.error({
+          error,
+          message: 'Failed to send email verification.'
+        })
+
+      logger.info({
+        message: `Email verification sent.`,
+        data: {
+          userId: user.id
+        }
+      })
+    }
+  },
 
   emailAndPassword: {
-    enabled: true
+    enabled: true,
+    requireEmailVerification: true
   }
 })

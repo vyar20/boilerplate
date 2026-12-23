@@ -1,3 +1,5 @@
+import { env } from '@repo/env'
+import nodemailer from 'nodemailer'
 import path from 'path'
 import pino from 'pino'
 
@@ -19,3 +21,10 @@ export const logger = pino({
     }))
   }
 })
+
+const transport = nodemailer.createTransport({
+  service: 'gmail',
+  auth: { user: env.GOOGLE_APP_USER, pass: env.GOOGLE_APP_PASSWORD }
+})
+
+export const sendEmail = transport.sendMail

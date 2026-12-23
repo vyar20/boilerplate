@@ -10,6 +10,7 @@
         "@better-auth/prisma-adapter": "^1.7.31",
         "@repo/db": "workspace:*",
         "@repo/env": "workspace:*",
+        "@repo/utils": "workspace:*",
         "@repo/validations": "workspace:*"
     },
     "devDependencies": {

@@ -5,7 +5,10 @@
     "exports": {
         "./*": "./src/*.ts"
     },
-    "dependencies": {},
+    "dependencies": {
+        "@repo/env": "workspace:*",
+        "nodemailer": "^10.6.8"
+    },
     "devDependencies": {
         "@repo/config": "workspace:*"
     }

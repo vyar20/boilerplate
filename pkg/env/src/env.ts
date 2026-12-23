@@ -15,7 +15,9 @@ const envSchema = z.object({
   }),
   BETTER_AUTH_SECRET: z
     .string({ error: 'BETTER_AUTH_SECRET is required.' })
-    .min(32, { error: 'BETTER_AUTH_SECRET min 32 chars.' })
+    .min(32, { error: 'BETTER_AUTH_SECRET min 32 chars.' }),
+  GOOGLE_APP_USER: z.email({ error: 'GOOGLE_APP_USER is required' }),
+  GOOGLE_APP_PASSWORD: z.string({ error: 'GOOGLE_APP_USER is required' })
 })
 
 type EnvSchema = z.infer<typeof envSchema>
