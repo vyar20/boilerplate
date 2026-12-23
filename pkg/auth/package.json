@@ -9,7 +9,8 @@
     "dependencies": {
         "@better-auth/prisma-adapter": "^1.7.31",
         "@repo/db": "workspace:*",
-        "@repo/env": "workspace:*"
+        "@repo/env": "workspace:*",
+        "@repo/validations": "workspace:*"
     },
     "devDependencies": {
         "@repo/config": "workspace:*"

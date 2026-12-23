@@ -38,6 +38,7 @@
         "@better-auth/prisma-adapter": "^1.7.31",
         "@repo/db": "workspace:*",
         "@repo/env": "workspace:*",
+        "@repo/validations": "workspace:*",
       },
       "devDependencies": {
         "@repo/config": "workspace:*",
@@ -73,6 +74,13 @@
     },
     "pkg/utils": {
       "name": "@repo/utils",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@repo/config": "workspace:*",
+      },
+    },
+    "pkg/validations": {
+      "name": "@repo/validations",
       "version": "1.0.0",
       "devDependencies": {
         "@repo/config": "workspace:*",
@@ -199,6 +207,8 @@
     "@repo/env": ["@repo/env@workspace:pkg/env"],
 
     "@repo/utils": ["@repo/utils@workspace:pkg/utils"],
+
+    "@repo/validations": ["@repo/validations@workspace:pkg/validations"],
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
