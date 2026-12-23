@@ -1,0 +1,32 @@
+import z from 'zod'
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'production', 'testing'], {
+    error: 'NODE_ENV should one of (development|production|testing).'
+  }),
+  PORT: z.coerce.number({ error: 'PORT is required' }),
+  DATABASE_URL: z.url().regex(/^postgres(?:ql)?:\/\//, {
+    error: 'DATABASE_URL should start with (postgres|postgresql)://'
+  })
+})
+
+type EnvSchema = z.infer<typeof envSchema>
+
+declare module 'bun' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface Env extends EnvSchema {}
+}
+
+const getEnv = () => {
+  const parsed = envSchema.safeParse(Bun.env)
+
+  if (!parsed.success) {
+    console.log(`Invalid environtment variable: ${parsed.error.message}`)
+
+    process.exit(1)
+  }
+
+  return parsed.data
+}
+
+export const env = getEnv()

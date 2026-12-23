@@ -12,6 +12,20 @@ export const config: Linter.Config[] = [
         tsconfigRootDir: import.meta.dirname
       }
     },
-    rules: {}
+    rules: {
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        {
+          fixStyle: 'inline-type-imports',
+          prefer: 'type-imports'
+        }
+      ],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          varsIgnorePattern: '^_'
+        }
+      ]
+    }
   }
 ]
