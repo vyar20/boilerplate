@@ -3,10 +3,10 @@ import { defineConfig } from 'prisma/config'
 
 export default defineConfig({
   datasource: {
-    url: env.DATABASE_URL
+    url: env!.DATABASE_URL
   },
   schema: './prisma',
   migrations: {
-    seed: 'bun run src/seed.ts'
+    seed: 'bun run ../auth/src/seed.ts'
   }
 })
