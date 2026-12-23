@@ -4,10 +4,18 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'testing'], {
     error: 'NODE_ENV should one of (development|production|testing).'
   }),
-  PORT: z.coerce.number({ error: 'PORT is required' }),
-  DATABASE_URL: z.url().regex(/^postgres(?:ql)?:\/\//, {
-    error: 'DATABASE_URL should start with (postgres|postgresql)://'
-  })
+  PORT: z.coerce.number({ error: 'PORT is required.' }),
+  DATABASE_URL: z
+    .url({ error: 'DATABASE_URL is required.' })
+    .regex(/^postgres(?:ql)?:\/\//, {
+      error: 'DATABASE_URL should start with (postgres|postgresql)://.'
+    }),
+  BETTER_AUTH_BASE_URL: z.url({
+    error: 'BETTER_AUTH_BASE_URL is required.'
+  }),
+  BETTER_AUTH_SECRET: z
+    .string({ error: 'BETTER_AUTH_SECRET is required.' })
+    .min(32, { error: 'BETTER_AUTH_SECRET min 32 chars.' })
 })
 
 type EnvSchema = z.infer<typeof envSchema>

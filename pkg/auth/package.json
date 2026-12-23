@@ -1,0 +1,17 @@
+{
+    "name": "@repo/auth",
+    "version": "1.0.0",
+    "private": true,
+    "exports": {
+        "./auth-server": "./src/auth-server.ts",
+        "./auth-client": "./src/auth-client.ts"
+    },
+    "dependencies": {
+        "@better-auth/prisma-adapter": "^1.7.31",
+        "@repo/db": "workspace:*",
+        "@repo/env": "workspace:*"
+    },
+    "devDependencies": {
+        "@repo/config": "workspace:*"
+    }
+}

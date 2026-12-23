@@ -6,7 +6,9 @@
         "dev": "NODE_ENV=development bun --env-file=../../.env --watch src/app.ts",
         "start": "NODE_ENV=production bun --env-file=../../.env run src/app.ts"
     },
-    "dependencies": {},
+    "dependencies": {
+        "@repo/auth": "workspace:*"
+    },
     "devDependencies": {
         "@repo/config": "workspace:*"
     }
