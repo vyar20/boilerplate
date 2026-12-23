@@ -64,6 +64,7 @@ export const auth = betterAuth({
       })
     }
   },
+  rateLimit: { enabled: env.NODE_ENV === 'production' },
 
   emailAndPassword: {
     enabled: true,
