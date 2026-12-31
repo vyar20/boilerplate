@@ -1,0 +1,18 @@
+{
+    "name": "@repo/config",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./eslint-client": "./eslint-client.mjs",
+        "./eslint": "./eslint.mjs",
+        "./prettier": "./prettier.mjs",
+        "./tsconfig-base": "./tsconfig-base.json"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "prettier-plugin-tailwindcss": "^0.8.1",
+        "typescript-eslint": "^8.79.0"
+    }
+}
